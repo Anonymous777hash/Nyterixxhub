@@ -2,39 +2,26 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Mini Browser</title>
+  <title>Mi Browser</title>
   <style>
     body {
       margin: 0;
       height: 100vh;
       display: flex;
       flex-direction: column;
-      font-family: Arial, sans-serif;
     }
-    header {
+    #toolbar {
       background: #111;
-      color: #fff;
       padding: 10px;
       display: flex;
-      align-items: center;
       gap: 10px;
     }
-    input[type="text"] {
+    #toolbar input {
       flex: 1;
-      padding: 8px;
-      border: none;
-      border-radius: 4px;
+      padding: 5px;
     }
-    button {
-      padding: 8px 12px;
-      background: #444;
-      color: #fff;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-    button:hover {
-      background: #666;
+    #toolbar button {
+      padding: 5px 10px;
     }
     iframe {
       flex: 1;
@@ -44,34 +31,22 @@
   </style>
 </head>
 <body>
-  <header>
-    <input id="url" type="text" placeholder="Escribí una URL (ej: wikipedia.org)" value="https://example.com">
-    <button id="go">Ir</button>
-  </header>
+  <div id="toolbar">
+    <input type="text" id="urlInput" placeholder="Escribe una URL...">
+    <button onclick="go()">Ir</button>
+  </div>
 
-  <iframe id="view" src="https://example.com"></iframe>
+  <!-- Aquí arranca con DuckDuckGo Lite -->
+  <iframe id="browser" src="https://lite.duckduckgo.com/lite/"></iframe>
 
   <script>
-    const iframe = document.getElementById('view');
-    const urlInput = document.getElementById('url');
-    const goBtn = document.getElementById('go');
-
-    function normalize(url) {
-      if (!/^https?:\/\//i.test(url)) {
+    function go() {
+      let url = document.getElementById("urlInput").value;
+      if (!url.startsWith("http")) {
         url = "https://" + url;
       }
-      return url;
+      document.getElementById("browser").src = url;
     }
-
-    function loadUrl() {
-      const newUrl = normalize(urlInput.value);
-      iframe.src = newUrl;
-    }
-
-    goBtn.addEventListener('click', loadUrl);
-    urlInput.addEventListener('keydown', e => {
-      if (e.key === 'Enter') loadUrl();
-    });
   </script>
 </body>
 </html>
